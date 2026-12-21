@@ -76,3 +76,31 @@ void readPeopleData(const string& filename) {
     
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
+
+// Function to sort people by age (bubble sort)
+void sortPeopleByAge() {
+    int n = people.size();
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (people[j].age > people[j + 1].age) {
+                swap(people[j], people[j + 1]);
+            }
+        }
+    }
+}
+
+// Function to sort people by name (selection sort)
+void sortPeopleByName() {
+    int n = people.size();
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (people[j].name < people[min_idx].name) {
+                min_idx = j;
+            }
+        }
+        if (min_idx != i) {
+            swap(people[i], people[min_idx]);
+        }
+    }
+}
