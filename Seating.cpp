@@ -208,3 +208,59 @@ void displaySeatingArrangement() {
     cout << "Conflicts resolved: " << conflicts_resolved << endl;
     cout << "Average satisfaction score: " << (assigned > 0 ? total_satisfaction / assigned : 0) << endl;
 }
+
+int main() {
+    cout << "=== Seating Arrangement System ===" << endl;
+    
+    // Read people data
+    readPeopleData("people.txt");
+    
+    if (people.empty()) {
+        cout << "No people data found. Please check people.txt" << endl;
+        return 1;
+    }
+    
+    // Get seating layout dimensions
+    cout << "\nEnter number of rows: ";
+    cin >> total_rows;
+    cout << "Enter number of columns: ";
+    cin >> total_cols;
+    
+    // Initialize seating matrix
+    seating_matrix.resize(total_rows, vector<string>(total_cols, ""));
+    
+    // Sort people by different criteria
+    cout << "\n--- Sorting People ---" << endl;
+    sortPeopleByAge();
+    cout << "People sorted by age." << endl;
+    
+    sortPeopleByName();
+    cout << "People sorted by name." << endl;
+    
+    // Display people information
+    cout << "\n--- People Information ---" << endl;
+    for (const Person& person : people) {
+        cout << person.name << " (" << person.age << ", " << person.gender << ")";
+        if (!person.preferences.empty()) {
+            cout << " - Prefers: ";
+            for (const string& pref : person.preferences) {
+                cout << pref << " ";
+            }
+        }
+        cout << endl;
+    }
+    
+    // Find optimal seating arrangement
+    cout << "\n--- Finding Optimal Arrangement ---" << endl;
+    cout << "Processing constraints..." << endl;
+    cout << "Finding optimal arrangement..." << endl;
+    cout << "Backtracking through combinations..." << endl;
+    
+    if (findOptimalArrangement(0)) {
+        displaySeatingArrangement();
+    } else {
+        cout << "No valid seating arrangement found!" << endl;
+    }
+    
+    return 0;
+} 
