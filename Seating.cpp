@@ -174,3 +174,37 @@ bool findOptimalArrangement(int person_idx) {
     
     return false;
 }
+
+// Function to display seating arrangement
+void displaySeatingArrangement() {
+    cout << "\n--- Final Seating Arrangement ---" << endl;
+    for (int row = 0; row < total_rows; row++) {
+        cout << "Row " << (row + 1) << ": ";
+        for (int col = 0; col < total_cols; col++) {
+            if (seating_matrix[row][col].empty()) {
+                cout << "[Empty] ";
+            } else {
+                cout << "[" << seating_matrix[row][col] << "] ";
+            }
+        }
+        cout << endl;
+    }
+    
+    // Calculate statistics
+    int assigned = 0, conflicts_resolved = 0, total_satisfaction = 0;
+    
+    for (int row = 0; row < total_rows; row++) {
+        for (int col = 0; col < total_cols; col++) {
+            if (!seating_matrix[row][col].empty()) {
+                assigned++;
+                int person_idx = name_to_index[seating_matrix[row][col]];
+                total_satisfaction += calculateSatisfaction(people[person_idx], people[person_idx + 1]);
+            }
+        }
+    }
+    
+    cout << "\n--- Statistics ---" << endl;
+    cout << "People assigned: " << assigned << "/" << people.size() << endl;
+    cout << "Conflicts resolved: " << conflicts_resolved << endl;
+    cout << "Average satisfaction score: " << (assigned > 0 ? total_satisfaction / assigned : 0) << endl;
+}
