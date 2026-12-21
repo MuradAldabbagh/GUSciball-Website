@@ -146,6 +146,9 @@ bool findOptimalArrangement(int person_idx) {
                             int neighbor_idx = name_to_index[seating_matrix[nr][nc]];
                             if (calculateSatisfaction(person, person1)==10) {
                                 valid = true;
+                            } else {
+                                valid = false;
+                                break;
                             }
                         }
                     }
