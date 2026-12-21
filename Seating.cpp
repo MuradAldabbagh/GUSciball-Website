@@ -104,3 +104,18 @@ void sortPeopleByName() {
         }
     }
 }
+
+// Function to calculate satisfaction score for a position
+int calculateSatisfaction(const Person& person, const Person& person1, int row, int col) {
+    int score = 0;
+    
+    // Check preferences
+    for (const string& pref : person.preferences) {
+        for (const string& pref1 : person1.preferences) {
+        if (pref == pref1) score += 10;
+        }
+    }
+    
+
+    
+}
