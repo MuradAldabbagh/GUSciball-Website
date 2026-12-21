@@ -106,7 +106,7 @@ void sortPeopleByName() {
 }
 
 // Function to calculate satisfaction score for a position
-int calculateSatisfaction(const Person& person, const Person& person1, int row, int col) {
+int calculateSatisfaction(const Person& person, const Person& person1) {
     int score = 0;
     
     // Check preferences
@@ -115,7 +115,59 @@ int calculateSatisfaction(const Person& person, const Person& person1, int row, 
         if (pref == pref1) score += 10;
         }
     }
+    return score;
     
+}
 
+bool findOptimalArrangement(int person_idx) {
+    if (person_idx >= people.size()) {
+        return true; // All people assigned
+    }
     
+    Person& person = people[person_idx];
+    Person& person1 = people[person_idx + 1];
+    
+    // Try each position
+    for (int row = 0; row < total_rows; row++) {
+        for (int col = 0; col < total_cols; col++) {
+            if (seating_matrix[row][col].empty()) {
+                // Check if this position is suitable
+                bool valid = true;
+                
+                // Check neighbors for conflicts
+                vector<pair<int, int>> neighbors = {
+                    {row-1, col}, {row+1, col}, {row, col-1}, {row, col+1}
+                };
+                
+                for (const auto& neighbor : neighbors) {
+                    int nr = neighbor.first, nc = neighbor.second;
+                    if (nr >= 0 && nr < total_rows && nc >= 0 && nc < total_cols) {
+                        if (!seating_matrix[nr][nc].empty()) {
+                            int neighbor_idx = name_to_index[seating_matrix[nr][nc]];
+                            if (calculateSatisfaction(person, person1)==10) {
+                                valid = true;
+                            }
+                        }
+                    }
+                }
+                
+                if (valid) {
+                    // Assign person to this position
+                    seating_matrix[row][col] = person.name;
+                    person.assigned = true;
+                    
+                    // Recursively assign remaining people
+                    if (findOptimalArrangement(person_idx + 1)) {
+                        return true;
+                    }
+                    
+                    // Backtrack
+                    seating_matrix[row][col] = "";
+                    person.assigned = false;
+                }
+            }
+        }
+    }
+    
+    return false;
 }
