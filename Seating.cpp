@@ -49,12 +49,15 @@ class person {
 
 vector<person> people;
 
-void joinppl(person p1, person p2) {
-    for(int i = 0; i < 100; i++) {
-        for(int j = 0; j < 100; j++) {
-            if((plan[i][j].empty() || plan[i][j] == p1.name || plan[i][j] == p2.name) && p1.comp(p2)) {
+void joinppl(person &p1, person &p2, int tr, int tc) {
+    cout << "1" << endl;
+    if(&p1.name!=&p2.name) {
+        for(int i = 0; i < tr; i++) {
+            for(int j = 0; j < tc; j++) {
+                if((plan[i][j].empty() || plan[i][j] == p1.name || plan[i][j] == p2.name) && p1.comp(p2)) {
                 plan[i][j] = p1.name;
                 plan[i][j+1] = p2.name;
+                }
             }
         }
     }
@@ -118,5 +121,22 @@ int main() {
     cout << "\nPeople information:" << endl;
     for(const person& person : people) {
         cout << person.name << " - " << person.age << endl;
+    }
+    cout << people.size() << endl;
+    cout << "Got people info" << endl;
+    for(int i = 0; i = people.size(); i++) {
+        for(int j = i+1; j = people.size(); j++) {
+            cout << "Test" << endl;
+           joinppl(people[i], people[j], tr, tc);
+        }
+        cout << "Test1" << endl;
+    }
+
+    cout << "Joined people together" << endl;
+    for(int i = 0; i < tr; i++) {
+        for(int j = 0; j < tc; j++) {
+            cout << plan[i][j] << endl;
+        }
+        cout << "\n" << endl;
     }
 }
