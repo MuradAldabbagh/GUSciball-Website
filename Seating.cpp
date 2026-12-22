@@ -10,7 +10,6 @@
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
 using namespace std;
 
-vector<person> people;
 vector<vector<string>> plan;
 int tr, tc;
 
@@ -31,7 +30,7 @@ class person {
         person() {
             name = " ";
             age = 0;
-            preferences.push_back(NULL);
+            preferences.push_back(" ");
             assigned = false;
         }
 
@@ -47,6 +46,7 @@ class person {
 
 };
 
+vector<person> people;
 void read(const string& f) {
     ifstream file(f);
     if (!file) {
@@ -59,17 +59,17 @@ void read(const string& f) {
         if (line.empty() || line[0] == '#') continue;
         
         istringstream iss(line);
-        string name, age_str, gender_str, preferences_str, conflicts_str;
+        string name, age_str,pref_str;
         
-        if (iss >> name >> age_str >> gender_str >> preferences_str >> conflicts_str) {
+        if (iss >> name >> age_str >> pref_str) {
             person person;
             person.name = name;
             person.age = stoi(age_str);
             person.assigned = false;
             
             // Parse preferences
-            if (preferences_str != "none") {
-                string pref = preferences_str.substr(1, preferences_str.length() - 2);
+            if (pref_str != "none") {
+                string pref = pref_str.substr(1, pref_str.length() - 2);
                 size_t pos = 0;
                 while ((pos = pref.find(",")) != string::npos) {
                     person.preferences.push_back(pref.substr(0, pos));
@@ -87,7 +87,9 @@ void read(const string& f) {
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
 
+
 int main() {
+    
     cout << "Seating plan (pls work)" << endl;
     //Read in peoples data
     read("people.txt");
@@ -99,8 +101,8 @@ int main() {
 
     plan.resize(tr, vector<string>(tc, ""));
 
-    cout << "\nPeople information" << endl;
+    cout << "\nPeople information:" << endl;
     for(const person& person : people) {
-        cout << person.name << "," << person.age << endl;
+        cout << person.name << " - " << person.age << endl;
     }
 }
