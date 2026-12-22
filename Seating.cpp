@@ -27,12 +27,14 @@ class person {
             //If the person has been given a seat
             assigned = assigned1;
         }
+
         person() {
             name = " ";
             age = 0;
             preferences.push_back(NULL);
             assigned = false;
         }
+
         bool comp(const person& p1) {
             for (const string& preferences : p1.preferences) {
                 if (preferences == name) {
@@ -42,6 +44,7 @@ class person {
                 }
             }
         }
+
 };
 
 void read(const string& f) {
@@ -95,4 +98,9 @@ int main() {
     cin >> tc;
 
     plan.resize(tr, vector<string>(tc, ""));
+
+    cout << "\nPeople information" << endl;
+    for(const person& person : people) {
+        cout << person.name << "," << person.age << endl;
+    }
 }
