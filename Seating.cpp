@@ -10,6 +10,23 @@
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
 using namespace std;
 
+
+template<typename T1>
+std::ostream& operator <<( std::ostream& out, const std::vector<T1>& object )
+{
+    out << "[";
+    if ( !object.empty() )
+    {
+        //std::copy( object.begin(), --object.end(), std::ostream_iterator<T1>( out, ", " ) );
+        for(typename std::vector<T1>::const_iterator t = object.begin(); t != object.end() - 1; ++t) {
+        	out << *t << ", ";
+        }
+        out << *--object.end(); // print the last element separately to avoid the extra characters following it.
+    }
+    out << "]";
+    return out;
+}
+
 vector<vector<string>> plan;
 vector<vector<string>> test;
 int tr, tc;
@@ -53,8 +70,10 @@ void joinppl(person p1, person p2, int tr, int tc) {
     for(int i = 0; i < tr; i++) {
         for(int j = 0; j < tc; j++) {
             if((plan[i][j].empty() || plan[i][j] == (p1.name) || plan[i][j] == (p2.name)) && (p1).comp(p2)) {
-            plan[i][j] = p1.name;
-            plan[i][j+1] = p2.name;
+            plan[i][j] = "hi";
+            plan[i][j+1] = "he";
+            } else {
+                plan[i][j] = p1.name;
             }
         }
     }
@@ -133,4 +152,5 @@ int main() {
             cout << plan[i][j] << endl;
         }
     }
+    cout << plan << endl;
 }
