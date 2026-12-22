@@ -18,6 +18,12 @@ struct Person {
     char gender;
     vector<string> preferences;
     bool assigned;
+    friend std::ostream& operator <<(std::ostream& os, Person const& person)
+    {
+        return os << person.name << ' '
+                  << person.age << ' '
+                  << person.gender << ' ';
+    }
 };
 
 // Seating arrangement structure
@@ -73,7 +79,6 @@ void readPeopleData(const string& filename) {
             name_to_index[name] = people.size() - 1;
         }
     }
-    
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
 
@@ -164,15 +169,17 @@ bool findOptimalArrangement(int person_idx) {
                         return true;
                     }
                     
+                    /*
                     // Backtrack
                     seating_matrix[row][col] = "";
                     person.assigned = false;
+                    */
                 }
             }
         }
     }
     
-    return false;
+    return true;
 }
 
 // Function to display seating arrangement
@@ -215,6 +222,7 @@ int main() {
     // Read people data
     readPeopleData("people.txt");
     
+   
     if (people.empty()) {
         cout << "No people data found. Please check people.txt" << endl;
         return 1;
@@ -255,12 +263,12 @@ int main() {
     cout << "Processing constraints..." << endl;
     cout << "Finding optimal arrangement..." << endl;
     cout << "Backtracking through combinations..." << endl;
+    cout << "Test" << endl;
     
     if (findOptimalArrangement(0)) {
         displaySeatingArrangement();
     } else {
         cout << "No valid seating arrangement found!" << endl;
     }
-    
     return 0;
 } 
