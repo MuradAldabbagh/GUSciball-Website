@@ -11,6 +11,7 @@
 using namespace std;
 
 vector<vector<string>> plan;
+vector<vector<string>> test;
 int tr, tc;
 
 class person {
@@ -47,6 +48,18 @@ class person {
 };
 
 vector<person> people;
+
+void joinppl(person p1, person p2) {
+    for(int i = 0; i < 100; i++) {
+        for(int j = 0; j < 100; j++) {
+            if((plan[i][j].empty() || plan[i][j] == p1.name || plan[i][j] == p2.name) && p1.comp(p2)) {
+                plan[i][j] = p1.name;
+                plan[i][j+1] = p2.name;
+            }
+        }
+    }
+}
+
 void read(const string& f) {
     ifstream file(f);
     if (!file) {
@@ -86,6 +99,7 @@ void read(const string& f) {
     
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
+
 
 
 int main() {
