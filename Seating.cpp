@@ -3,6 +3,9 @@
 #include <sstream>
 #include <vector>
 #include <string>
+#include <algorithm>
+#include <map>
+#include <set>
 
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
 using namespace std;
@@ -14,20 +17,18 @@ std::ostream& operator <<( std::ostream& out, const std::vector<T1>& object )
     out << "[";
     if ( !object.empty() )
     {
-       for(const auto& row : object) {
-        out << "[";
-            for(const auto& col : row) {
-                out << col << ",";
-            }
-            out << "]\n";
-       }
+        //std::copy( object.begin(), --object.end(), std::ostream_iterator<T1>( out, ", " ) );
+        for(typename std::vector<T1>::const_iterator t = object.begin(); t != object.end() - 1; ++t) {
+        	out << *t << ", ";
+        }
+        out << *--object.end(); // print the last element separately to avoid the extra characters following it.
     }
     out << "]";
     return out;
 }
 
 vector<vector<string>> plan;
-
+vector<vector<string>> test;
 int tr, tc;
 
 class person {
@@ -40,15 +41,18 @@ class person {
             name = name1;
             age = age1;
             preferences = preferences1;
+            //If the person has been given a seat
+            assigned = assigned1;
         }
 
         person() {
             name = " ";
             age = 0;
-            preferences.push_back(" ");
+            preferences.push_back("");
+            assigned = false;
         }
 
-        bool comp(const person& p1) const {
+        bool comp(const person& p1) {
             for (const string& preferences : p1.preferences) {
                 if (preferences == name) {
                     return true;
@@ -66,6 +70,8 @@ void joinppl(person p1, person p2, int tr, int tc) {
     for(int i = 0; i < tr; i++) {
         for(int j = 0; j < tc; j++) {
             if((plan[i][j].empty() || plan[i][j] == (p1.name) || plan[i][j] == (p2.name)) && (p1).comp(p2)) {
+            plan[i][j] = p1.name;
+            plan[i][j+1] = p2.name;
             plan[i][j] = "hi";
             plan[i][j+1] = "he";
             } else {
@@ -81,20 +87,20 @@ void read(const string& f) {
         cout << "Error: Could not open " << f << endl;
         return;
     }
-    
+
     string line;
     while (getline(file, line)) {
         if (line.empty() || line[0] == '#') continue;
-        
+
         istringstream iss(line);
-        string name, age_str, pref_str;
-        
+        string name, age_str,pref_str;
+
         if (iss >> name >> age_str >> pref_str) {
             person person;
             person.name = name;
             person.age = stoi(age_str);
             person.assigned = false;
-            person.preferences.erase(person.preferences.begin());
+
             // Parse preferences
             if (pref_str != "none") {
                 string pref = pref_str.substr(1, pref_str.length() - 2);
@@ -104,16 +110,12 @@ void read(const string& f) {
                     pref.erase(0, pos + 1);
                 }
                 person.preferences.push_back(pref);
-
-            }    
+            }
             people.push_back(person);
-            
         }
     }
-    
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
-
 
 
 int main() {
@@ -133,9 +135,9 @@ int main() {
     for(const person& person : people) {
         cout << person.name << " - " << person.age; 
         if(!person.preferences.empty()) {
-            cout << " - Prefers: ";
+            cout << " - Prefers:";
             for(const string& pref : person.preferences) {
-                cout << pref << " ";
+                cout << pref << ",";
             }
         }
         cout << "\n" << endl;  
@@ -147,7 +149,6 @@ int main() {
            joinppl(p1, p2, tr, tc);
         }
     }
-
     cout << "Joined people together" << endl;
     
     cout << plan << endl;
