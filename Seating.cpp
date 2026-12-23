@@ -3,9 +3,6 @@
 #include <sstream>
 #include <vector>
 #include <string>
-#include <algorithm>
-#include <map>
-#include <set>
 
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
 using namespace std;
@@ -17,18 +14,20 @@ std::ostream& operator <<( std::ostream& out, const std::vector<T1>& object )
     out << "[";
     if ( !object.empty() )
     {
-        //std::copy( object.begin(), --object.end(), std::ostream_iterator<T1>( out, ", " ) );
-        for(typename std::vector<T1>::const_iterator t = object.begin(); t != object.end() - 1; ++t) {
-        	out << *t << ", ";
-        }
-        out << *--object.end(); // print the last element separately to avoid the extra characters following it.
+       for(const auto& row : object) {
+        out << "[";
+            for(const auto& col : row) {
+                out << col << ",";
+            }
+            out << "]\n";
+       }
     }
     out << "]";
     return out;
 }
 
 vector<vector<string>> plan;
-vector<vector<string>> test;
+
 int tr, tc;
 
 class person {
@@ -41,18 +40,15 @@ class person {
             name = name1;
             age = age1;
             preferences = preferences1;
-            //If the person has been given a seat
-            assigned = assigned1;
         }
 
         person() {
             name = " ";
             age = 0;
             preferences.push_back(" ");
-            assigned = false;
         }
 
-        bool comp(const person& p1) {
+        bool comp(const person& p1) const {
             for (const string& preferences : p1.preferences) {
                 if (preferences == name) {
                     return true;
@@ -91,14 +87,14 @@ void read(const string& f) {
         if (line.empty() || line[0] == '#') continue;
         
         istringstream iss(line);
-        string name, age_str,pref_str;
+        string name, age_str, pref_str;
         
         if (iss >> name >> age_str >> pref_str) {
             person person;
             person.name = name;
             person.age = stoi(age_str);
             person.assigned = false;
-            
+            person.preferences.erase(person.preferences.begin());
             // Parse preferences
             if (pref_str != "none") {
                 string pref = pref_str.substr(1, pref_str.length() - 2);
@@ -108,11 +104,10 @@ void read(const string& f) {
                     pref.erase(0, pos + 1);
                 }
                 person.preferences.push_back(pref);
-            }
-            
-           
-            
+
+            }    
             people.push_back(person);
+            
         }
     }
     
@@ -136,9 +131,16 @@ int main() {
 
     cout << "\nPeople information:" << endl;
     for(const person& person : people) {
-        cout << person.name << " - " << person.age << endl;
+        cout << person.name << " - " << person.age; 
+        if(!person.preferences.empty()) {
+            cout << " - Prefers: ";
+            for(const string& pref : person.preferences) {
+                cout << pref << " ";
+            }
+        }
+        cout << "\n" << endl;  
     }
-    cout << people.size() << endl;
+
     cout << "Got people info" << endl;
     for(const person& p1 : people) {
         for(const person& p2 : people) {
@@ -147,10 +149,6 @@ int main() {
     }
 
     cout << "Joined people together" << endl;
-    for(int i = 0; i < tr; i++) {
-        for(int j = 0; j < tc; j++) {
-            cout << plan[i][j] << endl;
-        }
-    }
+    
     cout << plan << endl;
 }
