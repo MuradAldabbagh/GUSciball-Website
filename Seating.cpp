@@ -2,7 +2,10 @@
 #include <fstream>
 #include <sstream>
 #include <vector>
-#include <string>
+#include <string> 
+#include <algorithm>
+#include <map>
+#include <set>
 
 
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
