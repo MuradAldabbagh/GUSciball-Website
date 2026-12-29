@@ -13,7 +13,7 @@
 
 using namespace std;
 
-//Test
+
 template<typename T1>
 std::ostream& operator <<( std::ostream& out, const std::vector<T1>& object )
 {
