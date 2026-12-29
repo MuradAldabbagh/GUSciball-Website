@@ -3,11 +3,11 @@
 #include <sstream>
 #include <vector>
 #include <string>
-#include <algorithm>
-#include <map>
-#include <set>
+
 
 //Taken inspiration on syntax and general structure from: https://github.com/Sushumna09/Seating_Arrangement
+//Written by StanleyClark06
+
 using namespace std;
 
 
@@ -70,8 +70,10 @@ void joinppl(person p1, person p2, int tr, int tc) {
     for(int i = 0; i < tr; i++) {
         for(int j = 0; j < tc; j++) {
             if((plan[i][j].empty() || plan[i][j] == (p1.name) || plan[i][j] == (p2.name)) && (p1).comp(p2)) {
+            /*
             plan[i][j] = p1.name;
             plan[i][j+1] = p2.name;
+            */
             plan[i][j] = "hi";
             plan[i][j+1] = "he";
             } else {
@@ -108,12 +110,15 @@ void read(const string& f) {
                 while ((pos = pref.find(",")) != string::npos) {
                     person.preferences.push_back(pref.substr(0, pos));
                     pref.erase(0, pos + 1);
+
                 }
                 person.preferences.push_back(pref);
             }
             people.push_back(person);
+            
         }
     }
+
     cout << "Loaded " << people.size() << " people from file." << endl;
 }
 
@@ -137,7 +142,7 @@ int main() {
         if(!person.preferences.empty()) {
             cout << " - Prefers:";
             for(const string& pref : person.preferences) {
-                cout << pref << ",";
+                cout << pref << " ";
             }
         }
         cout << "\n" << endl;  
